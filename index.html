@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMLa Radio — Podcast & Live</title>
+  <meta name="description" content="LMLa Radio — Live Twitch, Podcasts Spotify et Instagram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --yellow: #FFBE00;
+      --bg: #FAF8F2;
+      --card: #FFFFFF;
+      --border: #E5E0D5;
+      --text: #111111;
+      --muted: #66625B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 18px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 26px;
+      background: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(17, 17, 17, 0.08);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: var(--text);
+    }
+    .tagline {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--muted);
+      margin-top: 6px;
+      margin-bottom: 30px;
+    }
+
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--text);
+      box-shadow: 0 10px 24px rgba(17, 17, 17, 0.06);
+    }
+    .link-card.featured {
+      background: var(--yellow);
+      border-color: var(--yellow);
+    }
+    .link-card.featured:hover {
+      border-color: var(--text);
+    }
+
+    .brand-icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .link-body { flex: 1; min-width: 0; }
+    .link-title { font-size: 16px; font-weight: 800; }
+    .link-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .link-card.featured .link-sub { color: rgba(17, 17, 17, 0.75); }
+
+    .arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      opacity: 0.55;
+    }
+
+    footer {
+      margin-top: 34px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Logo fidèle 5 ondes -->
+    <div class="avatar">
+      <svg viewBox="0 0 1000 1000" width="80" height="80">
+        <g transform="translate(500 500) scale(1.42) translate(-500 -362)">
+          <g fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 408.6 570.2 A 244.0 244.0 0 1 1 591.4 570.2" stroke-width="19"/>
+            <path d="M 405.1 530.2 A 209.0 209.0 0 1 1 594.9 530.2" stroke-width="19"/>
+            <path d="M 405.2 489.9 A 174.0 174.0 0 1 1 594.8 489.9" stroke-width="19"/>
+            <path d="M 405.2 445.7 A 139.0 139.0 0 1 1 594.8 445.7" stroke-width="19"/>
+            <path d="M 408.2 392.8 A 104.0 104.0 0 1 1 591.8 392.8" stroke-width="19"/>
+            <rect x="443" y="313" width="114" height="220" rx="28" fill="#FFBE00" stroke="#000000" stroke-width="19"/>
+            <line x1="443" y1="420" x2="557" y2="420" stroke-width="19"/>
+            <line x1="482" y1="458" x2="546" y2="458" stroke-width="18"/>
+            <circle cx="500" cy="494" r="10" fill="#000000" stroke="none"/>
+            <line x1="500" y1="533" x2="500" y2="572" stroke-width="19"/>
+            <rect x="454" y="572" width="92" height="36" rx="11" fill="#FFBE00" stroke="#000000" stroke-width="19"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <h1>LMLa Radio</h1>
+    <div class="tagline">PODCAST &amp; LIVE</div>
+
+    <div class="links" id="linksContainer"></div>
+
+    <footer>LMLa RADIO</footer>
+  </main>
+
+  <script>
+    // ===============================================================
+    // PERSONNALISE VOS LIENS ICI
+    // ===============================================================
+    const ICONS = {
+      twitch: `<svg viewBox="0 0 24 24" width="24" height="24" fill="#111111"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>`,
+      spotify: `<svg viewBox="0 0 24 24" width="24" height="24" fill="#111111"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.72 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>`,
+      radio: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2" fill="#111111"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>`,
+      instagram: `<svg viewBox="0 0 24 24" width="24" height="24" fill="#111111"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>`
+    };
+
+    const LINKS = [
+      {
+        title: "Twitch",
+        sub: "Émissions en direct",
+        url: "https://www.twitch.tv/lmlaradio",
+        icon: "twitch",
+        featured: true
+      },
+      {
+        title: "Spotify",
+        sub: "Podcasts & replays",
+        url: "https://open.spotify.com/",
+        icon: "spotify"
+      },
+      {
+        title: "Radio Éducation",
+        sub: "Nos émissions sur Saooti",
+        url: "https://radioeducation.saooti.org/main/pub/emission/2889-LMLa-Radio?productor=5a596d60-ea02-4795-8fd3-23f7a0f9439b",
+        icon: "radio"
+      },
+      {
+        title: "Instagram",
+        sub: "@lmlaradio.modesteleroy",
+        url: "https://www.instagram.com/lmlaradio.modesteleroy/",
+        icon: "instagram"
+      }
+    ];
+
+    const lc = document.getElementById('linksContainer');
+    LINKS.forEach(item => {
+      const a = document.createElement('a');
+      a.className = 'link-card' + (item.featured ? ' featured' : '');
+      a.href = item.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML = `
+        <div class="brand-icon">${ICONS[item.icon] || ''}</div>
+        <div class="link-body">
+          <div class="link-title">${item.title}</div>
+          <div class="link-sub">${item.sub}</div>
+        </div>
+        <div class="arrow">→</div>`;
+      lc.appendChild(a);
+    });
+  </script>
+</body>
+</html>
