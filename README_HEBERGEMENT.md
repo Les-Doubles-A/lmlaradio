@@ -1,19 +1,23 @@
-# Page Link-in-Bio LMLa Radio (`05_Site_LinkInBio/index.html`)
+# Page Link-in-Bio LMLa Radio (`05_Site_LinkInBio/`)
 
-## 1. Modifier vos vrais liens (30 secondes)
-Ouvrez **`index.html`** avec le Bloc-notes (ou VS Code) et modifiez simplement le bloc **`const CONFIG = { ... }`** en bas du fichier :
-- Lien de votre chaîne Twitch
-- Lien Spotify / Podcasts
-- Lien Instagram
-- Email ou lien Google Form pour rejoindre la radio
-- Vos horaires d'ouverture du studio
+- **Site en ligne (GitHub Pages) :** https://les-doubles-a.github.io/lmlaradio/
+- **Dépôt GitHub :** https://github.com/Les-Doubles-A/lmlaradio.git
 
-## 2. Mettre la page en ligne gratuitement (0 €)
-### Option A — Netlify Drop (le plus rapide, 30 secondes)
-1. Allez sur [app.netlify.com/drop](https://app.netlify.com/drop).
-2. Glissez-déposez simplement le dossier **`05_Site_LinkInBio`**.
-3. Vous obtenez immédiatement un lien public `https://lmlaradio.netlify.app` à mettre dans votre bio Instagram, Twitch et sur les QR codes de vos affiches !
+## Fichiers du site
+- `index.html` : page principale (logo 5 ondes, encart Prochain Live, liens Twitch / Radio Éducation / Instagram, bouton de partage, balises OpenGraph).
+- `favicon.svg` : icône d'onglet navigateur.
+- `og-image.png` : aperçu visuel lors du partage du lien sur Instagram, Discord, WhatsApp ou l'ENT.
 
-### Option B — GitHub Pages (100 % gratuit & durable)
-1. Créez un dépôt public GitHub (ex. `lmlaradio`), déposez-y `index.html`.
-2. Allez dans **Settings → Pages → Branch: main** : votre site est en ligne sur `https://<compte>.github.io/lmlaradio/`.
+## 1. Modifier les liens ou le prochain live
+Ouvrez **`index.html`** dans VS Code (ou le Bloc-notes) et éditez simplement les deux blocs en bas du fichier :
+- **`const NEXT_SHOW = { ... }`** : titre, date/heure et date d'expiration automatique (`expiresAt`) de la prochaine émission (ou `enabled: false` pour masquer l'encart).
+- **`const LINKS = [ ... ]`** : liste des boutons (Twitch, Radio Éducation / Saooti, Instagram, etc.).
+
+## 2. Publier une mise à jour sur GitHub Pages
+Depuis le dossier `05_Site_LinkInBio` :
+```powershell
+git add .
+git commit -m "Mise a jour Link-in-Bio"
+git push origin main
+```
+GitHub Pages met à jour automatiquement **https://les-doubles-a.github.io/lmlaradio/** en ~1 minute.
