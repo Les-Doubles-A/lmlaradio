@@ -29,28 +29,29 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --yellow: #FFBE00;
       --red: #FF2E3B;
       --bg: #FAF8F2;
       --card: #FFFFFF;
-      --border: #E5E0D5;
+      --border: #D8D3C8;
       --text: #111111;
       --muted: #66625B;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
     body {
       min-height: 100vh;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 40px 18px;
+      border-top: 6px solid var(--yellow);
     }
 
     .container {
@@ -58,48 +59,56 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
+      align-items: stretch;
+    }
+
+    .brand-head {
+      display: flex;
       align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--text);
     }
 
     .avatar {
-      width: 104px;
-      height: 104px;
-      border-radius: 20px;
+      width: 76px;
+      height: 76px;
       background: var(--yellow);
+      border: 2px solid var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
+      flex-shrink: 0;
     }
+    .avatar svg { width: 62px; height: 62px; }
 
     h1 {
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 800;
-      letter-spacing: -0.6px;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
       color: var(--text);
     }
     .tagline {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 3px;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--muted);
-      margin-top: 6px;
-      margin-bottom: 26px;
+      margin-top: 4px;
     }
 
-    /* Carte événement Prochain Live */
+    /* Bloc événement Prochain Live (Flat) */
     .next-show {
       width: 100%;
       display: block;
       text-decoration: none;
       color: #FAF8F2;
       background: var(--text);
-      border: 1.5px solid var(--text);
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 14px;
-      transition: border-color 0.14s ease, opacity 0.14s ease;
+      border: 2px solid var(--text);
+      border-left: 6px solid var(--yellow);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      transition: border-color 0.12s ease;
     }
     .next-show:hover {
       border-color: var(--yellow);
@@ -107,7 +116,7 @@
     .next-show:focus-visible,
     .link-card:focus-visible,
     .share-btn:focus-visible {
-      outline: 2.5px solid var(--text);
+      outline: 2px solid var(--text);
       outline-offset: 2px;
     }
     .next-show-top {
@@ -116,44 +125,42 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .live-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--text);
       background: var(--yellow);
       padding: 3px 8px;
-      border-radius: 5px;
     }
     .live-dot {
       width: 7px;
       height: 7px;
-      border-radius: 50%;
       background: var(--red);
       flex-shrink: 0;
     }
     .next-show-date {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--yellow);
-      letter-spacing: 0.4px;
+      font-variant-numeric: tabular-nums;
     }
     .next-show-title {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 800;
       line-height: 1.3;
       color: #FAF8F2;
     }
     .next-show-sub {
-      font-size: 12px;
-      color: rgba(250, 248, 242, 0.72);
+      font-size: 13px;
+      font-weight: 500;
+      color: #B5B1A8;
       margin-top: 4px;
     }
 
@@ -161,7 +168,7 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .link-card {
@@ -171,70 +178,67 @@
       text-decoration: none;
       color: var(--text);
       background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 20px;
-      transition: border-color 0.14s ease, background-color 0.14s ease;
+      border: 2px solid var(--border);
+      padding: 15px 18px;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
     }
     .link-card:hover {
       border-color: var(--text);
     }
     .link-card.featured {
       background: var(--yellow);
-      border-color: var(--yellow);
+      border-color: var(--text);
     }
     .link-card.featured:hover {
-      border-color: var(--text);
+      background: #F2B400;
     }
 
     .brand-icon {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .link-body { flex: 1; min-width: 0; }
-    .link-title { font-size: 16px; font-weight: 800; }
-    .link-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .link-card.featured .link-sub { color: rgba(17, 17, 17, 0.75); }
+    .link-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .link-sub { font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .link-card.featured .link-sub { color: #262216; }
 
     .arrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
-      opacity: 0.55;
+      opacity: 0.6;
     }
 
     footer {
-      margin-top: 30px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
       display: flex;
-      flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
     .share-btn {
-      font-family: 'JetBrains Mono', Consolas, monospace;
-      font-size: 11px;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--muted);
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 12px;
+      color: var(--text);
+      background: var(--card);
+      border: 2px solid var(--border);
+      padding: 7px 14px;
       cursor: pointer;
-      transition: border-color 0.14s ease, color 0.14s ease;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
     }
     .share-btn:hover {
       border-color: var(--text);
-      color: var(--text);
+      background: var(--yellow);
     }
     .footer-brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--muted);
     }
   </style>
@@ -242,32 +246,35 @@
 <body>
   <main class="container">
     <!-- Logo fidèle 5 ondes -->
-    <div class="avatar" aria-hidden="true">
-      <svg viewBox="0 0 1000 1000" width="80" height="80">
-        <g transform="translate(500 500) scale(1.42) translate(-500 -362)">
-          <g fill="none" stroke="#000000" stroke-linecap="butt" stroke-linejoin="round">
-            <g transform="translate(500 362) scale(0.90) translate(-500 -362)">
-              <path d="M 406.0 605.6 A 269.5 269.5 0 1 1 594.0 605.6" stroke-width="19.5"/>
-              <path d="M 406.0 564.2 A 231.2 231.2 0 1 1 594.0 564.2" stroke-width="19.5"/>
-              <path d="M 406.0 521.3 A 192.8 192.8 0 1 1 594.0 521.3" stroke-width="19.5"/>
-              <path d="M 406.0 475.6 A 154.5 154.5 0 1 1 594.0 475.6" stroke-width="19.5"/>
-              <path d="M 406.0 421.3 A 116.2 116.2 0 1 1 594.0 421.3" stroke-width="19.5"/>
-              <!-- Micro de studio (fidèle à 38c3e059-29d9-4e14-9e60-b1616f70fc8a.jpg) -->
-              <rect x="444.5" y="324" width="111" height="229" rx="30" fill="#FFBE00" stroke="#000000" stroke-width="19.5"/>
-              <line x1="444.5" y1="440" x2="555.5" y2="440" stroke-width="19.5"/>
-              <line x1="484" y1="475.5" x2="555.5" y2="475.5" stroke-width="19.5"/>
-              <rect x="490.5" y="508" width="19" height="18" rx="1.5" fill="#000000" stroke="none"/>
-              <line x1="480" y1="553" x2="480" y2="600" stroke-width="19.0"/>
-              <line x1="520" y1="553" x2="520" y2="600" stroke-width="19.0"/>
-              <rect x="453" y="600" width="94" height="40" rx="10" fill="#FFBE00" stroke="#000000" stroke-width="19.5"/>
+    <div class="brand-head">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000">
+          <g transform="translate(500 500) scale(1.42) translate(-500 -362)">
+            <g fill="none" stroke="#000000" stroke-linecap="butt" stroke-linejoin="round">
+              <g transform="translate(500 362) scale(0.90) translate(-500 -362)">
+                <path d="M 406.0 605.6 A 269.5 269.5 0 1 1 594.0 605.6" stroke-width="19.5"/>
+                <path d="M 406.0 564.2 A 231.2 231.2 0 1 1 594.0 564.2" stroke-width="19.5"/>
+                <path d="M 406.0 521.3 A 192.8 192.8 0 1 1 594.0 521.3" stroke-width="19.5"/>
+                <path d="M 406.0 475.6 A 154.5 154.5 0 1 1 594.0 475.6" stroke-width="19.5"/>
+                <path d="M 406.0 421.3 A 116.2 116.2 0 1 1 594.0 421.3" stroke-width="19.5"/>
+                <!-- Micro de studio (fidèle à 38c3e059-29d9-4e14-9e60-b1616f70fc8a.jpg) -->
+                <rect x="444.5" y="324" width="111" height="229" rx="30" fill="#FFBE00" stroke="#000000" stroke-width="19.5"/>
+                <line x1="444.5" y1="440" x2="555.5" y2="440" stroke-width="19.5"/>
+                <line x1="484" y1="475.5" x2="555.5" y2="475.5" stroke-width="19.5"/>
+                <rect x="490.5" y="508" width="19" height="18" rx="1.5" fill="#000000" stroke="none"/>
+                <line x1="480" y1="553" x2="480" y2="600" stroke-width="19.0"/>
+                <line x1="520" y1="553" x2="520" y2="600" stroke-width="19.0"/>
+                <rect x="453" y="600" width="94" height="40" rx="10" fill="#FFBE00" stroke="#000000" stroke-width="19.5"/>
+              </g>
             </g>
           </g>
-        </g>
-      </svg>
+        </svg>
+      </div>
+      <div>
+        <h1>LMLa Radio</h1>
+        <div class="tagline">Podcast &amp; Live</div>
+      </div>
     </div>
-
-    <h1>LMLa Radio</h1>
-    <div class="tagline">PODCAST &amp; LIVE</div>
 
     <div id="nextShowContainer" style="width: 100%;"></div>
     <nav class="links" id="linksContainer" aria-label="Liens LMLa Radio"></nav>
@@ -286,7 +293,7 @@
     const NEXT_SHOW = {
       enabled: true,
       badge: "PROCHAIN LIVE",
-      date: "MAR. 15 DÉC • DÈS 13H30",
+      date: "MAR. 15 DÉC • DÈS 13H",
       title: "Les IA : elles envahissent notre lycée ?",
       sub: "Débat en direct sur Twitch →",
       url: "https://www.twitch.tv/lmlaradio",
