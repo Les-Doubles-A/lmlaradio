@@ -344,7 +344,6 @@
     <header class="masthead">
       <div class="mast-meta">
         <span>LYCÉE MODESTE LEROY • ÉVREUX</span>
-        <span id="liveClock">12H30 – 13H30</span>
       </div>
       <div class="mast-main">
         <div class="logo-box" aria-hidden="true">
@@ -463,15 +462,6 @@
         <div class="ch-go">${item.tag}</div>`;
       lc.appendChild(a);
     });
-
-    function updateClock() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('liveClock').textContent = `STUDIO ${hh}:${mm} // 12H30–13H30`;
-    }
-    updateClock();
-    setInterval(updateClock, 15000);
 
     const shareBtn = document.getElementById('shareBtn');
     const pageUrl = 'https://les-doubles-a.github.io/lmlaradio/';
