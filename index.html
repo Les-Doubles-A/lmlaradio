@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LMLa Radio — Podcast &amp; Live</title>
-  <meta name="description" content="LMLa Radio — La web-radio du lycée Modeste Leroy à Évreux : directs Twitch le midi, replays Radio Éducation et coulisses sur Instagram." />
+  <title>LMLa Radio, Podcast et Live</title>
+  <meta name="description" content="LMLa Radio, la web-radio du lycée Modeste Leroy à Évreux : directs salle Louis Maury et sur Twitch, replays Radio Éducation et Instagram." />
   <meta name="theme-color" content="#FFBE00" />
   <link rel="canonical" href="https://les-doubles-a.github.io/lmlaradio/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -12,16 +12,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="LMLa Radio" />
-  <meta property="og:title" content="LMLa Radio — Podcast &amp; Live" />
+  <meta property="og:title" content="LMLa Radio, Podcast et Live" />
   <meta property="og:description" content="Directs Twitch, replays Radio Éducation et coulisses sur Instagram @lmlaradio.modesteleroy." />
   <meta property="og:url" content="https://les-doubles-a.github.io/lmlaradio/" />
   <meta property="og:image" content="https://les-doubles-a.github.io/lmlaradio/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="480" />
-  <meta property="og:image:alt" content="LMLa Radio — Podcast &amp; Live" />
+  <meta property="og:image:alt" content="LMLa Radio, Podcast et Live" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LMLa Radio — Podcast &amp; Live" />
+  <meta name="twitter:title" content="LMLa Radio, Podcast et Live" />
   <meta name="twitter:description" content="Directs Twitch, replays Radio Éducation et coulisses sur Instagram." />
   <meta name="twitter:image" content="https://les-doubles-a.github.io/lmlaradio/og-image.png" />
 
@@ -345,7 +345,7 @@
       </div>
       <div>
         <h1>LMLa Radio</h1>
-        <div class="tagline">PODCAST &amp; LIVE, STUDIO DU LYCÉE</div>
+        <div class="tagline">SALLE LOUIS MAURY, LYCÉE MODESTE LEROY</div>
       </div>
     </header>
 
@@ -370,7 +370,7 @@
       date: "MARDI 15 DÉC, 13H À 14H",
       location: "SALLE LOUIS MAURY",
       title: "Les IA : elles envahissent notre lycée ?",
-      action: "OUVRIR TWITCH →",
+      action: "OUVRIR TWITCH",
       url: "https://www.twitch.tv/lmlaradio",
       expiresAt: "2026-12-15T18:00:00+01:00"
     };
@@ -439,7 +439,7 @@
     shareBtn.addEventListener('click', async () => {
       if (navigator.share) {
         try {
-          await navigator.share({ title: 'LMLa Radio — Podcast & Live', url: pageUrl });
+          await navigator.share({ title: 'LMLa Radio, Podcast et Live', url: pageUrl });
           return;
         } catch (_) {}
       }
