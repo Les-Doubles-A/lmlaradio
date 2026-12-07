@@ -254,6 +254,30 @@
       flex-shrink: 0;
     }
 
+    .club-note {
+      margin-top: 18px;
+      padding: 13px 16px;
+      background: var(--paper);
+      border: 3px dashed var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .club-note-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .club-note-text {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
     footer {
       margin-top: 24px;
       padding-top: 16px;
@@ -328,6 +352,11 @@
     <div id="nextShowContainer"></div>
     <nav class="links" id="linksContainer" aria-label="Liens LMLa Radio"></nav>
 
+    <aside class="club-note" aria-label="Rejoindre le club">
+      <div class="club-note-tag">REJOINDRE LE CLUB</div>
+      <div class="club-note-text">Voir Mme Tuleff au CDI (le club se réunit le jeudi de 13h à 14h).</div>
+    </aside>
+
     <footer>
       <div class="handle">@lmlaradio.modesteleroy</div>
       <button type="button" class="share-btn" id="shareBtn">COPIER LE LIEN</button>
@@ -339,6 +368,7 @@
       enabled: true,
       badge: "DIRECT TWITCH",
       date: "MARDI 15 DÉC, 13H À 14H",
+      location: "SALLE LOUIS MAURY",
       title: "Les IA : elles envahissent notre lycée ?",
       action: "OUVRIR TWITCH →",
       url: "https://www.twitch.tv/lmlaradio",
@@ -348,7 +378,7 @@
     const LINKS = [
       {
         title: "Twitch",
-        sub: "Directs vidéo depuis le studio",
+        sub: "Directs vidéo depuis la salle Louis Maury",
         tag: "LIVE",
         url: "https://www.twitch.tv/lmlaradio",
         featured: true
@@ -381,7 +411,10 @@
           <span>${NEXT_SHOW.date}</span>
         </div>
         <div class="clip-title">${NEXT_SHOW.title}</div>
-        <span class="clip-sub">${NEXT_SHOW.action}</span>`;
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <span class="clip-sub" style="margin-top:0;">${NEXT_SHOW.action}</span>
+          ${NEXT_SHOW.location ? `<span class="clip-sub" style="margin-top:0;background:var(--paper);color:var(--ink);border:2px solid var(--ink);">${NEXT_SHOW.location}</span>` : ''}
+        </div>`;
       ns.appendChild(a);
     }
 
